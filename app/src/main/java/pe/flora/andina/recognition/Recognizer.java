@@ -70,6 +70,8 @@ public final class Recognizer {
         }
         List<String> labels =
                 Arrays.asList(read(context.getAssets().open("labels.txt")).trim().split("\\R"));
+        if (labels.size() < 3 || !labels.contains("__otras__"))
+            throw new IOException("El modelo local no tiene etiquetas suficientes. Revisa labels.txt.");
         ByteBuffer model = ByteBuffer.allocateDirect(bytes.length).order(ByteOrder.nativeOrder());
         model.put(bytes).rewind();
         Bitmap resized = Bitmap.createScaledBitmap(photo, MODEL_IMAGE_SIZE, MODEL_IMAGE_SIZE, true);
@@ -85,6 +87,12 @@ public final class Recognizer {
         input.rewind();
         float[][] output = new float[1][labels.size()];
         try (Interpreter interpreter = new Interpreter(model)) {
+            int[] shape = interpreter.getInputTensor(0).shape();
+            if (shape.length != 4 || shape[0] != 1 || shape[1] != MODEL_IMAGE_SIZE
+                    || shape[2] != MODEL_IMAGE_SIZE || shape[3] != 3
+                    || interpreter.getOutputTensor(0).numElements() != labels.size()) {
+                throw new IOException("El modelo no coincide con 224x224 RGB y labels.txt.");
+            }
             interpreter.run(input, output);
         }
         List<PlantMatch> matches = new ArrayList<>();
