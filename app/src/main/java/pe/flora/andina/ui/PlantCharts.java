@@ -21,10 +21,11 @@ public final class PlantCharts {
     public static void showTopFive(
             Context context,
             ScreenUi ui,
-            LinearLayout parent,
+            View card,
             Map<String, Integer> totals,
             Map<String, String> names) {
-        View card = ui.inflate(R.layout.card_top_five, parent);
+        LinearLayout rows = card.findViewById(R.id.chart_rows);
+        rows.removeAllViews();
         card.findViewById(R.id.chart_empty)
                 .setVisibility(totals.isEmpty() ? View.VISIBLE : View.GONE);
         TextView countView = card.findViewById(R.id.chart_count);
@@ -42,7 +43,6 @@ public final class PlantCharts {
                             : a.getKey().compareToIgnoreCase(b.getKey());
                 });
         int max = Math.max(1, ordered.get(0).getValue());
-        LinearLayout rows = card.findViewById(R.id.chart_rows);
         for (int i = 0; i < Math.min(5, ordered.size()); i++) {
             Map.Entry<String, Integer> item = ordered.get(i);
             String name = names.getOrDefault(item.getKey(), item.getKey());
@@ -57,9 +57,8 @@ public final class PlantCharts {
     }
 
     public static void showMatchScore(
-            Context context, ScreenUi ui, LinearLayout parent, float rawScore) {
+            Context context, View row, float rawScore) {
         int score = Math.round(Math.max(0f, Math.min(1f, rawScore)) * 100f);
-        View row = ui.inflate(R.layout.view_match_score, parent);
         ((TextView) row.findViewById(R.id.score_text))
                 .setText(context.getString(R.string.score, score));
         ProgressBar bar = row.findViewById(R.id.score_progress);

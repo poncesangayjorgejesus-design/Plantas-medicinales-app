@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Arrays;
+import java.io.IOException;
 import android.widget.Toast;
 
 import pe.flora.andina.R;
@@ -24,6 +27,14 @@ public final class SettingsScreen {
 
     public void show(LinearLayout page) {
         View screen = ui.inflate(R.layout.screen_settings, page);
+        TextView status = screen.findViewById(R.id.local_model_status);
+        try {
+            java.util.List<String> assets = Arrays.asList(context.getAssets().list(""));
+            status.setText(assets.contains("plantas.tflite") && assets.contains("labels.txt")
+                    ? R.string.local_model_ready : R.string.local_model_missing);
+        } catch (IOException error) {
+            status.setText(R.string.local_model_missing);
+        }
         EditText key = screen.findViewById(R.id.api_key);
         key.setText(prefs.getString(AppConstants.API_KEY, ""));
         screen.findViewById(R.id.save_settings)
