@@ -23,35 +23,31 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Repositorio actual del historial en SharedPreferences. Aquí se reemplazará la persistencia por
- * Room.
+ * Historial en SQLite. Mantiene los filtros y las fotos de las consultas existentes.
  */
 public final class HistoryStore {
-    private final SharedPreferences prefs;
+    private final HistoryDatabase database;
     private final PlantRepository repository;
     private final PhotoStore photos;
 
-    public HistoryStore(SharedPreferences prefs, PlantRepository repository, PhotoStore photos) {
-        this.prefs = prefs;
+    public HistoryStore(android.content.Context context, SharedPreferences prefs, PlantRepository repository, PhotoStore photos) {
+        database = new HistoryDatabase(context);
+        database.importPrevious(prefs);
         this.repository = repository;
         this.photos = photos;
     }
 
-    public void clear() {
+    public synchronized void clear() {
         JSONArray rows = logs();
-        prefs.edit().remove(AppConstants.HISTORY_KEY).apply();
+        if (!database.saveRows(new JSONArray())) throw new IllegalStateException("No se pudo borrar el historial");
         for (int i = 0; i < rows.length(); i++) photos.delete(rows.optJSONObject(i));
     }
 
-    public JSONArray logs() {
-        try {
-            return new JSONArray(prefs.getString(AppConstants.HISTORY_KEY, "[]"));
-        } catch (JSONException e) {
-            return new JSONArray();
-        }
+    public synchronized JSONArray logs() {
+        return database.readRows();
     }
 
-    public boolean record(String id, RecognitionResult answer) {
+    public synchronized boolean record(String id, RecognitionResult answer) {
         JSONArray previous = logs(), updated = new JSONArray();
         PlantMatch top = answer.matches().isEmpty() ? null : answer.matches().get(0);
         boolean accepted = top != null && top.score() >= AppConstants.ACCEPTANCE_SCORE;
@@ -68,7 +64,7 @@ public final class HistoryStore {
             for (int i = 0; i < Math.min(previous.length(), AppConstants.HISTORY_LIMIT - 1); i++)
                 updated.put(previous.getJSONObject(i));
 
-            prefs.edit().putString(AppConstants.HISTORY_KEY, updated.toString()).apply();
+            if (!database.saveRows(updated)) return false;
 
             for (int i = AppConstants.HISTORY_LIMIT - 1; i < previous.length(); i++)
                 photos.delete(previous.optJSONObject(i));
@@ -80,7 +76,7 @@ public final class HistoryStore {
     }
 
     /** Elimina una consulta y borra su foto solo después de persistir el cambio. */
-    public boolean deleteOne(String id) {
+    public synchronized boolean deleteOne(String id) {
         if (id == null || id.isEmpty()) return false;
 
         JSONArray previous = logs();
@@ -100,7 +96,7 @@ public final class HistoryStore {
         if (removed == null) return false;
 
         boolean saved =
-                prefs.edit().putString(AppConstants.HISTORY_KEY, remaining.toString()).commit();
+                database.saveRows(remaining);
 
         if (saved) photos.delete(removed);
 
@@ -108,15 +104,15 @@ public final class HistoryStore {
     }
 
     /** Actualiza la misma fila; la pantalla decide cómo presentar el resultado. */
-    public ConfirmationResult confirmMatch(String id, PlantMatch match) {
+    public synchronized ConfirmationResult confirmMatch(String id, PlantMatch match) {
         JSONArray rows = logs();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.optJSONObject(i);
-            if (!id.equals(row.optString("id"))) continue;
+            if (row == null || !id.equals(row.optString("id"))) continue;
             try {
                 String species = repository.speciesKey(match.scientific());
-                row.put("plant", species).put("common", match.common());
-                prefs.edit().putString(AppConstants.HISTORY_KEY, rows.toString()).apply();
+                row.put("plant", species).put("common", match.common()).put("user_confirmed", true);
+                if (!database.saveRows(rows)) return new ConfirmationResult(ConfirmationResult.Status.FAILED, "");
                 return new ConfirmationResult(ConfirmationResult.Status.SAVED, species);
             } catch (JSONException error) {
                 return new ConfirmationResult(ConfirmationResult.Status.FAILED, "");
@@ -126,7 +122,7 @@ public final class HistoryStore {
     }
 
     /** Usa los mismos filtros para el listado y el Top 5. */
-    public HistorySnapshot query(LocalDate selectedDate, String searchText) {
+    public synchronized HistorySnapshot query(LocalDate selectedDate, String searchText) {
         JSONArray rows = logs();
 
         List<JSONObject> filtered = new ArrayList<>();
