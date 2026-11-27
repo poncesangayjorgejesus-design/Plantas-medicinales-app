@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import pe.flora.andina.data.HistoryStore;
 
 import pe.flora.andina.data.PhotoStore;
 import pe.flora.andina.model.AnalysisResult;
@@ -22,13 +23,15 @@ public final class RecognitionController {
     private final SharedPreferences prefs;
     private final ExecutorService worker;
     private final PhotoStore photos;
+    private final HistoryStore history;
 
     public RecognitionController(
-            Activity activity, SharedPreferences prefs, ExecutorService worker, PhotoStore photos) {
+            Activity activity, SharedPreferences prefs, ExecutorService worker, PhotoStore photos, HistoryStore history) {
         this.activity = activity;
         this.prefs = prefs;
         this.worker = worker;
         this.photos = photos;
+        this.history = history;
     }
 
     public void request(
@@ -69,7 +72,9 @@ public final class RecognitionController {
         worker.execute(
                 () -> {
                     try {
-                        RecognitionResult answer = Recognizer.identify(activity, photo, key);
+                        RecognitionResult original = Recognizer.identify(activity, photo, key);
+                        RecognitionResult answer = key.isBlank() ? original
+                                : LocalFeedback.rerank(photo, original, history.logs(), photos);
 
                         String id = UUID.randomUUID().toString();
 

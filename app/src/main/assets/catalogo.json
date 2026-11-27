@@ -1,54 +1,97 @@
 [
   {
-    "nombre": "Menta piperita",
-    "cientifico": "Nombre cientifico: Mentha × piperita",
-    "familia": "De la familia: Lamiaceae",
+    "nombre": "Menta",
+    "cientifico": "Mentha × piperita",
+    "familia": "Lamiaceae",
     "region": "Híbrido cultivado en regiones templadas.",
     "tradicion": "Las hojas se documentan en preparados tradicionales para molestias digestivas leves.",
     "alias": [
       "Mentha x piperita",
-      "Mentha piperita"
-    ]
+      "Mentha piperita",
+      "Mentha × piperita L."
+    ],
+    "beneficios": "Uso tradicional para aliviar molestias digestivas leves, como sensación de hinchazón. La evidencia y la seguridad dependen de la preparación.",
+    "forma_uso": "Las hojas se emplean tradicionalmente en infusiones preparadas con material botánico correctamente identificado; no se indica dosis ni tratamiento desde la aplicación.",
+    "advertencias": "Puede empeorar la acidez o el reflujo en algunas personas. Evitar ante alergia conocida. El aceite esencial concentrado no debe ingerirse por indicación de esta aplicación.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-folium",
+    "descripcion": "Planta de la familia Lamiaceae. Híbrido cultivado en regiones templadas."
   },
   {
     "nombre": "Manzanilla alemana",
-    "cientifico": "Nombre cientifico: Matricaria chamomilla",
-    "familia": "De la familia: Asteraceae",
+    "cientifico": "Matricaria chamomilla",
+    "familia": "Asteraceae",
     "region": "Originaria de Eurasia y cultivada en distintas regiones.",
     "tradicion": "La flor se documenta en preparados tradicionales para molestias digestivas leves. La monografía usa el sinónimo Matricaria recutita.",
     "alias": [
-      "Matricaria recutita"
-    ]
+      "Matricaria recutita",
+      "Chamomilla recutita",
+      "Matricaria chamomilla L."
+    ],
+    "beneficios": "Flores utilizadas tradicionalmente para molestias digestivas leves. El uso tradicional no equivale a una garantía de eficacia.",
+    "forma_uso": "Las flores identificadas se emplean tradicionalmente en infusiones; esta ficha no prescribe concentraciones ni dosis.",
+    "advertencias": "No utilizar si existe alergia a la manzanilla u otras Asteraceae. Consultar antes de usar preparados durante el embarazo o junto con medicamentos.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos",
+    "descripcion": "Planta de la familia Asteraceae. Originaria de Eurasia y cultivada en distintas regiones."
   },
   {
     "nombre": "Romero",
-    "cientifico": "Nombre cientifico: Salvia rosmarinus",
-    "familia": "De la familia: Lamiaceae",
+    "cientifico": "Salvia rosmarinus",
+    "familia": "Lamiaceae",
     "region": "Originario de la región mediterránea y cultivado en jardines de climas templados.",
     "tradicion": "La hoja se documenta en preparados tradicionales para molestias digestivas leves. La monografía usa el sinónimo Rosmarinus officinalis.",
     "alias": [
-      "Rosmarinus officinalis"
-    ]
+      "Rosmarinus officinalis",
+      "Salvia rosmarinus Spenn."
+    ],
+    "beneficios": "Las hojas se usan tradicionalmente para molestias digestivas leves; también es una planta aromática de interés cultural.",
+    "forma_uso": "Se documentan preparaciones tradicionales a partir de las hojas; la aplicación no recomienda concentrados ni pautas de consumo.",
+    "advertencias": "Evitar automedicación con aceites esenciales o extractos concentrados. Consultar ante embarazo, lactancia, enfermedades crónicas o uso de fármacos.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/rosmarini-folium",
+    "descripcion": "Planta de la familia Lamiaceae. Originario de la región mediterránea y cultivado en jardines de climas templados."
   },
   {
     "nombre": "Eucalipto azul",
-    "cientifico": "Nombre cientifico: Eucalyptus globulus",
-    "familia": "De la familia: Myrtaceae",
+    "cientifico": "Eucalyptus globulus",
+    "familia": "Myrtaceae",
     "region": "Originario del sureste de Australia, introducido y cultivado en otros continentes.",
-    "tradicion": "Las hojas se documentan en preparados tradicionales para la tos asociada al resfriado."
+    "tradicion": "Las hojas se documentan en preparados tradicionales para la tos asociada al resfriado.",
+    "alias": [
+      "Eucalyptus globulus Labill."
+    ],
+    "beneficios": "El uso tradicional de las hojas se vincula al alivio de síntomas de tos asociados al resfriado.",
+    "forma_uso": "En fuentes de herbolaria se describen preparaciones de hojas. La aplicación no instruye a preparar ni ingerir aceites esenciales.",
+    "advertencias": "El aceite esencial de eucalipto puede causar intoxicaciones al ingerirse, especialmente en niños. No usar por cuenta propia en menores ni confundir hojas con aceite.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/eucalypti-folium",
+    "descripcion": "Planta de la familia Myrtaceae. Originario del sureste de Australia, introducido y cultivado en otros continentes."
   },
   {
     "nombre": "Hinojo",
-    "cientifico": "Nombre cientifico: Foeniculum vulgare",
-    "familia": "De la familia: Apiaceae",
+    "cientifico": "Foeniculum vulgare",
+    "familia": "Apiaceae",
     "region": "De origen mediterráneo y cultivado en distintas regiones.",
-    "tradicion": "El fruto de la variedad dulce se documenta en preparados tradicionales para molestias digestivas leves como la hinchazón."
+    "tradicion": "El fruto de la variedad dulce se documenta en preparados tradicionales para molestias digestivas leves como la hinchazón.",
+    "alias": [
+      "Foeniculum vulgare Mill."
+    ],
+    "beneficios": "El fruto de hinojo dulce se ha utilizado tradicionalmente para molestias digestivas leves, como hinchazón.",
+    "forma_uso": "El uso tradicional descrito corresponde al fruto de hinojo dulce identificado, no a cualquier planta de apariencia similar.",
+    "advertencias": "Puede causar alergias, especialmente en personas sensibles a Apiaceae. Evitar preparados concentrados y consultar antes de usar durante embarazo o lactancia.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/foeniculi-dulcis-fructus",
+    "descripcion": "Planta de la familia Apiaceae. De origen mediterráneo y cultivado en distintas regiones."
   },
   {
     "nombre": "Toronjil",
-    "cientifico": "Nombre cientifico: Melissa officinalis",
-    "familia": "De la familia: Lamiaceae",
+    "cientifico": "Melissa officinalis",
+    "familia": "Lamiaceae",
     "region": "Originario de la región mediterránea y Asia occidental, cultivado en otras regiones.",
-    "tradicion": "Las hojas se documentan en preparados tradicionales para síntomas leves de estrés y como ayuda para dormir."
+    "tradicion": "Las hojas se documentan en preparados tradicionales para síntomas leves de estrés y como ayuda para dormir.",
+    "alias": [
+      "Melissa officinalis L."
+    ],
+    "beneficios": "La hoja se utiliza tradicionalmente para el alivio de estrés leve, facilitar el sueño y molestias digestivas leves.",
+    "forma_uso": "Las hojas se emplean en preparaciones tradicionales; esta aplicación no define dosis ni sustituye la asesoría de un profesional.",
+    "advertencias": "Puede producir somnolencia. Consultar si se toman medicamentos sedantes, durante embarazo o lactancia, o si los síntomas persisten.",
+    "fuente": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
+    "descripcion": "Planta de la familia Lamiaceae. Originario de la región mediterránea y Asia occidental, cultivado en otras regiones."
   }
 ]

@@ -34,10 +34,19 @@ public final class RecognitionResults {
             String resultId,
             String confirmedPlant,
             Consumer<PlantMatch> onConfirm) {
+        page.setVisibility(result == null ? View.GONE : View.VISIBLE);
         if (result == null) return;
-        View section = ui.inflate(R.layout.section_results, page);
+        View section = page;
         ((TextView) section.findViewById(R.id.results_title))
-                .setText(context.getString(R.string.results_engine, result.engine()));
+                .setText(R.string.results_title);
+        TextView guidance = section.findViewById(R.id.choice_guidance);
+        guidance.setText(confirmedPlant.isEmpty()
+                ? (resultId.isEmpty() ? R.string.review_suggestions : R.string.choose_guidance)
+                : R.string.choice_confirmed);
+        TextView source = section.findViewById(R.id.suggestion_source);
+        boolean local = result.engine().contains("ordenado con ejemplos locales");
+        source.setText(local ? context.getString(R.string.prioritized_locally)
+                : context.getString(R.string.results_engine, result.engine()));
         boolean uncertain =
                 confirmedPlant.isEmpty()
                         && (result.matches().isEmpty()
@@ -45,6 +54,7 @@ public final class RecognitionResults {
         section.findViewById(R.id.uncertain_message)
                 .setVisibility(uncertain ? View.VISIBLE : View.GONE);
         LinearLayout rows = section.findViewById(R.id.match_rows);
+        rows.removeAllViews();
         for (PlantMatch match : result.matches()) {
             JSONObject plant = repository.find(match.scientific());
             View item = ui.inflate(R.layout.item_match, rows);
@@ -53,7 +63,7 @@ public final class RecognitionResults {
                     .setText(title.isBlank() ? match.scientific() : title);
             ((TextView) item.findViewById(R.id.match_scientific)).setText(match.scientific());
             PlantCharts.showMatchScore(
-                    context, ui, item.findViewById(R.id.score_container), match.score());
+                    context, item.findViewById(R.id.score_container), match.score());
             item.findViewById(R.id.match_detail)
                     .setVisibility(plant == null ? View.GONE : View.VISIBLE);
             item.findViewById(R.id.match_detail)

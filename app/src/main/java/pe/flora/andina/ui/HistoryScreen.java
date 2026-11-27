@@ -138,7 +138,8 @@ public final class HistoryScreen {
         Map<String, String> names = snapshot.names();
 
         // El gráfico recibe exactamente los mismos registros que el listado.
-        PlantCharts.showTopFive(context, ui, rowsView, totals, names);
+        View chart = ((View) rowsView.getParent()).findViewById(R.id.history_chart);
+        PlantCharts.showTopFive(context, ui, chart, totals, names);
 
         ui.message(rowsView, context.getString(R.string.count_consultations, filtered.size()));
 
@@ -178,7 +179,14 @@ public final class HistoryScreen {
                         dates.format(new Date(row.optLong("date")))
                                 + " · "
                                 + row.optString("engine"));
-        photos.show(entry.findViewById(R.id.history_photo_container), row);
+        long registeredAt = row.optLong("date");
+        String photoDate = registeredAt > 0
+                ? dates.format(new Date(registeredAt))
+                : context.getString(R.string.history_photo_date_unknown);
+        photos.show(entry.findViewById(R.id.history_photo_container), row,
+                plant.isEmpty() ? context.getString(R.string.history_photo_unknown_plant)
+                        : repository.displayName(row),
+                photoDate);
         JSONObject match = repository.find(plant);
         entry.findViewById(R.id.history_detail)
                 .setVisibility(match == null ? View.GONE : View.VISIBLE);

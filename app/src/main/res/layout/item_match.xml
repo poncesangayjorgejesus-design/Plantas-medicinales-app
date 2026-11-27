@@ -1,9 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="18dp" android:layout_marginBottom="14dp" android:elevation="2dp">
-    <TextView android:id="@+id/match_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plant_name" style="@style/TextHeading"/>
-    <TextView android:id="@+id/match_scientific" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scientific" style="@style/TextMeta"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/score_container"/>
-    <Button android:id="@+id/match_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/view_detail" style="@style/ActionButton"/>
-    <TextView android:id="@+id/no_local_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_local_detail" style="@style/TextMeta"/>
-    <Button android:id="@+id/confirm_match" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/confirm_match" style="@style/ActionButton"/>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:elevation="2dp" android:orientation="vertical" android:padding="18dp" tools:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <TextView android:id="@+id/match_name" style="@style/TextHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plant_name" tools:text="Manzanilla alemana" />
+    <TextView android:id="@+id/match_scientific" style="@style/TextMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scientific" />
+    <LinearLayout android:id="@+id/score_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/score_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/empty" style="@style/TextMeta" />
+        <ProgressBar android:id="@+id/score_progress" android:layout_width="match_parent" android:layout_height="14dp" android:max="1000" android:progress="0" android:progressTint="@color/green" android:progressBackgroundTint="@color/track" android:layout_marginBottom="12dp" style="?android:attr/progressBarStyleHorizontal" />
+    </LinearLayout>
+    <Button android:id="@+id/match_detail" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/view_detail" />
+    <TextView android:id="@+id/no_local_detail" style="@style/TextMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_local_detail" />
+    <Button android:id="@+id/confirm_match" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/confirm_match" />
 </LinearLayout>

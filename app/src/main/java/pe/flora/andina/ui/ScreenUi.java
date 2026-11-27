@@ -27,7 +27,8 @@ public final class ScreenUi {
     }
 
     public void message(ViewGroup parent, String value) {
-        TextView view = (TextView) inflate(R.layout.item_message, parent);
+        TextView view = new TextView(context, null, 0, R.style.TextBody);
+        parent.addView(view, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         view.setText(value);
     }
 }

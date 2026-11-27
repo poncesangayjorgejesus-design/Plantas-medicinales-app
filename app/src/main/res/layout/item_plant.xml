@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="18dp" android:layout_marginBottom="14dp" android:elevation="2dp">
-    <TextView android:id="@+id/plant_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plant_name" style="@style/TextHeading"/>
-    <TextView android:id="@+id/plant_scientific" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scientific" style="@style/TextMeta"/>
-    <Button android:id="@+id/plant_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_detail" style="@style/ActionButton"/>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:elevation="2dp" android:orientation="vertical" android:padding="18dp" tools:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <TextView android:id="@+id/plant_name" style="@style/TextHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plant_name" tools:text="Manzanilla alemana" />
+    <TextView android:id="@+id/plant_scientific" style="@style/TextMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scientific" />
+    <Button android:id="@+id/plant_detail" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_detail" />
 </LinearLayout>
