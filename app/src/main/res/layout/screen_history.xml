@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView android:id="@+id/history_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/history_title" style="@style/TextTitle"/>
-    <EditText android:id="@+id/history_query" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/history_hint" android:singleLine="true" android:inputType="text" style="@style/SearchInput"/>
-    <Button android:id="@+id/date_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_filter" style="@style/SecondaryButton"/>
-    <Button android:id="@+id/clear_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clear_date" style="@style/SecondaryButton"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/history_rows"/>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" tools:background="@drawable/fondo_historial" tools:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <TextView android:id="@+id/history_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/history_title" style="@style/TextTitle" />
+    <EditText android:id="@+id/history_query" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/history_hint" android:singleLine="true" android:inputType="text" style="@style/SearchInput" />
+    <Button android:id="@+id/date_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_filter" style="@style/SecondaryButton" />
+    <Button android:id="@+id/clear_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clear_date" style="@style/SecondaryButton" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:elevation="2dp" android:orientation="vertical" android:padding="18dp" android:id="@+id/history_chart">
+        <TextView android:id="@+id/chart_title" style="@style/TextHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_title" />
+        <TextView android:id="@+id/chart_count" style="@style/TextMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/empty" />
+        <TextView android:id="@+id/chart_empty" style="@style/TextBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_empty" />
+        <LinearLayout android:id="@+id/chart_rows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/history_rows" />
 </LinearLayout>
